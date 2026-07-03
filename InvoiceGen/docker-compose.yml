@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+
+  invoicegen:
+    build: .
+    container_name: invoicegen
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongodb
